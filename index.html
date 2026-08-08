@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para mi Amikita bonita ✨</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- FONDO -->
+    <div id="stars"></div>
+    <div id="particles"></div>
+
+    <!-- ========================= -->
+    <!-- PANTALLA DE CONTRASEÑA -->
+    <!-- ========================= -->
+
+    <section id="lockScreen" class="screen">
+
+        <div class="lock-box">
+
+            <div class="magic-icon">✨</div>
+
+            <h1>Hay algo para ti...</h1>
+
+            <p class="lock-subtitle">
+                Pero primero necesito saber<br>
+                si eres tú 💫
+            </p>
+
+            <div class="password-container">
+
+                <input
+                    type="password"
+                    id="passwordInput"
+                    placeholder="Escribe la contraseña..."
+                    autocomplete="off"
+                >
+
+                <button id="passwordBtn">
+                    Abrir sorpresa ✨
+                </button>
+
+            </div>
+
+            <p class="hint">
+                💡 Pista: <span>¿Cómo te digo?</span>
+            </p>
+
+            <p id="passwordError" class="error">
+                Esa no es... inténtalo otra vez 💗
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- BIENVENIDA -->
+    <!-- ========================= -->
+
+    <section id="welcome" class="screen hidden">
+
+        <div class="welcome-box">
+
+            <div class="sparkle">✦</div>
+
+            <p class="small-title">
+                ESTA PEQUEÑA SORPRESA ES PARA...
+            </p>
+
+            <h1>
+                Mi Amikita bonita
+            </h1>
+
+            <p class="welcome-text">
+                Porque hay personas que llegan a tu vida
+                y terminan convirtiéndose en alguien
+                demasiado especial. 💖
+            </p>
+
+            <button id="startBtn">
+                ✨ Comenzar ✨
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <!-- ========================= -->
+
+    <main id="mainContent" class="hidden">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    PARA UNA PERSONA MUY ESPECIAL ✨
+                </p>
+
+                <h1>
+                    Amikita bonita
+                </h1>
+
+                <p class="hero-subtitle">
+                    Esto es solo un pequeño recordatorio...
+                </p>
+
+                <div class="floating-heart">
+                    💖
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- CARTA -->
+        <!-- ========================= -->
+
+        <section id="letterSection" class="content-section">
+
+            <div class="section-title">
+                <span>💌</span>
+                <h2>Unas palabras para ti</h2>
+            </div>
+
+            <div class="letter">
+
+                <div class="letter-decoration">
+                    ✦ ✧ ✦
+                </div>
+
+                <p id="letterText"></p>
+
+                <p class="signature">
+                    Con mucho cariño,<br>
+                    <span>Santiago ❤️</span>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- FRASE ESPECIAL -->
+        <!-- ========================= -->
+
+        <section id="memorySection" class="content-section">
+
+            <div class="memory-card">
+
+                <div class="memory-icon">
+                    💫
+                </div>
+
+                <p class="memory-label">
+                    UNA FRASE QUE SOLO NOSOTROS ENTENDEMOS
+                </p>
+
+                <h2>
+                    "Mejores amigos para siempre, pase lo que pase🤞"
+                </h2>
+
+                <p class="memory-text">
+                    Puede parecer una frase cualquiera para los demás,
+                    pero para nosotros guarda un recuerdo especial.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- FOTOS -->
+        <!-- ========================= -->
+
+        <section id="gallerySection" class="content-section">
+
+            <div class="section-title">
+                <span>📸</span>
+                <h2>Algunos recuerdos</h2>
+            </div>
+
+            <p class="section-description">
+                Porque los buenos momentos merecen quedarse guardados. ✨
+            </p>
+
+            <div class="gallery">
+
+                <div class="photo-card">
+                    <img src="foto1.jpg" alt="Recuerdo 1">
+                    <span>Un recuerdo bonito 💕</span>
+                </div>
+
+                <div class="photo-card">
+                    <img src="foto2.jpg" alt="Recuerdo 2">
+                    <span>Otro momento especial ✨</span>
+                </div>
+
+                <div class="photo-card">
+                    <img src="foto3.jpg" alt="Recuerdo 3">
+                    <span>Y uno más para recordar 🌸</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- SORPRESA FINAL -->
+        <!-- ========================= -->
+
+        <section id="finalSection" class="content-section final-section">
+
+            <div class="final-card">
+
+                <div class="final-stars">
+                    ✦　✧　✦
+                </div>
+
+                <div class="big-heart">
+                    💖
+                </div>
+
+                <h2>
+                    Nunca olvides algo...
+                </h2>
+
+                <p id="finalMessage">
+                    Eres una persona increíble,
+                    y aunque quizá no te lo diga todos los días,
+                    quiero que sepas que tu amistad significa
+                    muchísimo para mí.
+                </p>
+
+                <p class="final-highlight">
+                    Gracias por existir, Amikita bonita. ✨
+                </p>
+
+                <div class="final-stars">
+                    ✦　✧　✦
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================= -->
+    <!-- MÚSICA -->
+    <!-- ========================= -->
+
+    <button id="musicBtn" class="music-btn">
+        🎵
+    </button>
+
+    <audio id="backgroundMusic"></audio>
+
+    <!-- ========================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================= -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>

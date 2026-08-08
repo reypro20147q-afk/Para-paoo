@@ -1,0 +1,771 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Poppins", sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 50% 20%, #30205c 0%, transparent 35%),
+        radial-gradient(circle at 20% 80%, #181b4a 0%, transparent 35%),
+        #050612;
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================
+   FONDO MÁGICO
+========================================= */
+
+#stars,
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+#stars::before,
+#stars::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    box-shadow:
+        10vw 15vh white,
+        25vw 30vh white,
+        40vw 10vh white,
+        55vw 25vh white,
+        70vw 12vh white,
+        85vw 35vh white,
+        15vw 70vh white,
+        35vw 85vh white,
+        60vw 75vh white,
+        80vw 65vh white,
+        95vw 85vh white,
+        5vw 45vh white,
+        45vw 55vh white,
+        75vw 90vh white;
+    animation: twinkle 4s infinite alternate;
+}
+
+#stars::after {
+    transform: scale(0.6);
+    opacity: 0.5;
+    animation-delay: 2s;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.2;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   PANTALLAS
+========================================= */
+
+.screen {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+
+/* =========================================
+   CONTRASEÑA
+========================================= */
+
+.lock-box {
+    width: min(440px, 100%);
+    padding: 45px 30px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 50px rgba(167, 111, 255, 0.15),
+        inset 0 0 30px rgba(255, 255, 255, 0.03);
+
+    animation: appear 1.2s ease;
+}
+
+.magic-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.lock-box h1 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(42px, 8vw, 62px);
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.lock-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.password-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#passwordInput {
+    width: 100%;
+    padding: 15px 18px;
+
+    color: white;
+    background: rgba(0, 0, 0, 0.25);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+
+    outline: none;
+    text-align: center;
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+#passwordInput:focus {
+    border-color: rgba(255, 150, 220, 0.7);
+    box-shadow: 0 0 20px rgba(255, 120, 210, 0.15);
+}
+
+#passwordBtn,
+#startBtn {
+    border: none;
+    padding: 15px 25px;
+
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #9b5cff,
+        #e05bd8
+    );
+
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 30px rgba(181, 90, 255, 0.25);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#passwordBtn:hover,
+#startBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(220, 100, 255, 0.4);
+}
+
+.hint {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.hint span {
+    color: #ffb9ed;
+}
+
+.error {
+    opacity: 0;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #ff9fdc;
+    transition: 0.3s;
+}
+
+.error.show {
+    opacity: 1;
+}
+
+
+/* =========================================
+   BIENVENIDA
+========================================= */
+
+#welcome {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(126, 70, 220, 0.2),
+            transparent 55%
+        );
+}
+
+.welcome-box {
+    position: relative;
+    width: min(650px, 100%);
+    padding: 60px 35px;
+    text-align: center;
+
+    animation: appear 1.3s ease;
+}
+
+.sparkle {
+    font-size: 35px;
+    margin-bottom: 15px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.small-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 15px;
+}
+
+.welcome-box h1 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(65px, 12vw, 105px);
+    font-weight: 400;
+
+    background: linear-gradient(
+        90deg,
+        #fff,
+        #ffb7eb,
+        #cfa9ff,
+        #fff
+    );
+
+    background-size: 250%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: shine 5s linear infinite;
+}
+
+.welcome-text {
+    max-width: 500px;
+    margin: 20px auto 35px;
+
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.9;
+}
+
+@keyframes shine {
+    from {
+        background-position: 0%;
+    }
+
+    to {
+        background-position: 250%;
+    }
+}
+
+
+/* =========================================
+   CONTENIDO
+========================================= */
+
+#mainContent {
+    position: relative;
+    z-index: 2;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 30px;
+}
+
+.hero-content {
+    animation: appear 1.5s ease;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #cbb5ff;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(70px, 14vw, 140px);
+    font-weight: 400;
+
+    text-shadow:
+        0 0 20px rgba(255, 170, 230, 0.3),
+        0 0 50px rgba(160, 110, 255, 0.2);
+}
+
+.hero-subtitle {
+    margin-top: 10px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.floating-heart {
+    font-size: 55px;
+    margin-top: 35px;
+
+    animation:
+        floating 3s ease-in-out infinite,
+        heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+
+/* =========================================
+   SECCIONES
+========================================= */
+
+.content-section {
+    min-height: 80vh;
+    padding: 100px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.section-title h2 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(42px, 8vw, 65px);
+    font-weight: 400;
+}
+
+.section-description {
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+
+/* =========================================
+   CARTA
+========================================= */
+
+.letter {
+    width: min(720px, 100%);
+
+    padding: 55px 45px;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 245, 255, 0.96),
+            rgba(239, 228, 255, 0.96)
+        );
+
+    color: #33243d;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.35),
+        0 0 40px rgba(190, 120, 255, 0.15);
+
+    line-height: 2;
+
+    min-height: 330px;
+}
+
+.letter::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid rgba(100, 70, 120, 0.2);
+
+    pointer-events: none;
+}
+
+.letter-decoration {
+    text-align: center;
+    color: #b77be8;
+    letter-spacing: 10px;
+    margin-bottom: 25px;
+}
+
+#letterText {
+    white-space: pre-line;
+    font-size: 16px;
+}
+
+.signature {
+    margin-top: 35px;
+    text-align: right;
+    font-family: "Great Vibes", cursive;
+    font-size: 28px;
+}
+
+.signature span {
+    color: #a650b5;
+}
+
+
+/* =========================================
+   RECUERDO / FRASE
+========================================= */
+
+#memorySection {
+    min-height: 70vh;
+}
+
+.memory-card {
+    width: min(800px, 100%);
+    padding: 60px 35px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(157, 104, 255, 0.13),
+            rgba(255, 123, 208, 0.08)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.2);
+
+    backdrop-filter: blur(15px);
+}
+
+.memory-icon {
+    font-size: 50px;
+    margin-bottom: 25px;
+
+    animation: floating 3s ease-in-out infinite;
+}
+
+.memory-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 20px;
+}
+
+.memory-card h2 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(42px, 8vw, 70px);
+    font-weight: 400;
+    color: #ffd1f1;
+
+    text-shadow:
+        0 0 25px rgba(255, 150, 220, 0.25);
+}
+
+.memory-text {
+    max-width: 550px;
+    margin: 25px auto 0;
+
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+
+/* =========================================
+   GALERÍA
+========================================= */
+
+.gallery {
+    width: min(1000px, 100%);
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.photo-card {
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.4s,
+        box-shadow 0.4s;
+}
+
+.photo-card:hover {
+    transform: translateY(-10px) rotate(-1deg);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.photo-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 13px;
+}
+
+.photo-card span {
+    display: block;
+
+    padding: 14px 5px 8px;
+
+    text-align: center;
+
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+
+/* =========================================
+   SORPRESA FINAL
+========================================= */
+
+.final-section {
+    min-height: 100vh;
+    padding-bottom: 120px;
+}
+
+.final-card {
+    width: min(750px, 100%);
+    padding: 65px 35px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 120, 210, 0.12),
+            transparent 65%
+        );
+
+    border-radius: 35px;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    box-shadow:
+        0 0 80px rgba(173, 94, 255, 0.1);
+}
+
+.final-stars {
+    color: #e2b9ff;
+    font-size: 18px;
+    letter-spacing: 4px;
+}
+
+.big-heart {
+    font-size: 90px;
+    margin: 30px 0;
+
+    animation:
+        heartbeat 1.8s infinite;
+
+    filter:
+        drop-shadow(0 0 20px rgba(255, 100, 190, 0.35));
+}
+
+.final-card h2 {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(45px, 8vw, 70px);
+    font-weight: 400;
+}
+
+#finalMessage {
+    max-width: 600px;
+    margin: 25px auto;
+
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 2;
+}
+
+.final-highlight {
+    font-family: "Great Vibes", cursive;
+    font-size: 32px;
+
+    color: #ffc4ec;
+
+    margin-top: 30px;
+}
+
+
+/* =========================================
+   BOTÓN DE MÚSICA
+========================================= */
+
+.music-btn {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    color: white;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(10px);
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    font-size: 20px;
+
+    transition: 0.3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 750px) {
+
+    .lock-box {
+        padding: 35px 22px;
+    }
+
+    .welcome-box {
+        padding: 40px 20px;
+    }
+
+    .hero {
+        min-height: 90vh;
+    }
+
+    .letter {
+        padding: 40px 25px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+        width: min(430px, 100%);
+    }
+
+    .content-section {
+        padding: 80px 18px;
+    }
+
+    .memory-card,
+    .final-card {
+        padding: 45px 22px;
+    }
+
+    .music-btn {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
